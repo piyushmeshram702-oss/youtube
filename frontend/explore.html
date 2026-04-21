@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore - StreamSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home-dark.css">
+  <style>
+    /* Explore Page Specific Styles */
+    .explore-page {
+      padding-top: calc(var(--nav-height) + var(--space-lg));
+      min-height: 100vh;
+    }
+    
+    .explore-header {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .explore-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+      letter-spacing: -0.02em;
+    }
+    
+    .explore-subtitle {
+      font-size: var(--text-lg);
+      color: var(--text-tertiary);
+      max-width: 600px;
+    }
+    
+    /* Search Bar */
+    .search-section {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .search-box {
+      display: flex;
+      gap: var(--space-sm);
+      max-width: 700px;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 14px 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-full);
+      color: var(--text-primary);
+      font-size: var(--text-base);
+      font-family: inherit;
+      transition: all var(--transition-base);
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
+    }
+    
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    
+    /* Filter Tags */
+    .filter-section {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .filter-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-sm);
+    }
+    
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .filter-tag {
+      padding: 10px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-tertiary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      white-space: nowrap;
+    }
+    
+    .filter-tag:hover {
+      background: var(--surface);
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+    
+    .filter-tag.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--bg-primary);
+    }
+    
+    /* Explore Grid Layout */
+    .explore-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-xl);
+    }
+    
+    /* Sidebar */
+    .explore-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-lg));
+      height: fit-content;
+    }
+    
+    .sidebar-section {
+      margin-bottom: var(--space-lg);
+    }
+    
+    .sidebar-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-tertiary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-bottom: 4px;
+    }
+    
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      background: var(--surface);
+      color: var(--text-primary);
+    }
+    
+    .sidebar-link.active {
+      background: linear-gradient(135deg, var(--surface), var(--surface-hover));
+      border-left: 3px solid var(--brand-primary);
+    }
+    
+    .sidebar-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    
+    .sidebar-link:hover .sidebar-icon,
+    .sidebar-link.active .sidebar-icon {
+      background: var(--brand-primary);
+      color: var(--bg-primary);
+    }
+    
+    /* Main Content */
+    .explore-main {
+      min-width: 0;
+    }
+    
+    .section-tabs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: var(--space-sm);
+    }
+    
+    .section-tab {
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+    
+    .section-tab:hover {
+      color: var(--text-primary);
+      background: var(--surface);
+    }
+    
+    .section-tab.active {
+      color: var(--brand-primary);
+      background: rgba(0, 212, 170, 0.1);
+    }
+    
+    /* Video Grid for Explore */
+    .explore-video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+    
+    /* Trending Banner */
+    .trending-banner {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .trending-banner.bg-yellow-section {
+      background: var(--accent);
+      border-color: rgba(0, 64, 61, 0.1);
+      color: var(--primary);
+    }
+
+    .trending-banner.bg-yellow-section h2,
+    .trending-banner.bg-yellow-section p {
+      color: var(--primary);
+    }
+    
+    .trending-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 60%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(0, 212, 170, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    
+    .trending-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+    
+    .trending-text h2 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .trending-text p {
+      color: var(--text-tertiary);
+      font-size: var(--text-sm);
+    }
+    
+    /* Load More Button */
+    .load-more {
+      text-align: center;
+      margin-top: var(--space-xl);
+    }
+    
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: var(--space-3xl) var(--space-lg);
+      grid-column: 1 / -1;
+    }
+    
+    .no-results-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-md);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    
+    .page-btn {
+      padding: 10px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-tertiary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: inherit;
+    }
+    
+    .page-btn:hover {
+      background: var(--surface);
+      color: var(--text-primary);
+    }
+    
+    .page-btn.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--bg-primary);
+    }
+    
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    
+    /* Responsive */
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1200px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 240px);
+      }
+      .bento-card.large {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .bento-card.wide {
+        grid-column: span 1;
+      }
+    }
+    
+    @media (max-width: 1024px) {
+      .explore-layout {
+        grid-template-columns: 1fr;
+      }
+      .explore-sidebar {
+        position: relative;
+        top: 0;
+        display: none;
+      }
+      .explore-video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .video-card-v2 {
+        width: 320px;
+      }
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .scroll-nav.prev { left: 10px; }
+      .scroll-nav.next { right: 10px; }
+    }
+    
+    @media (max-width: 768px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .bento-card,
+      .bento-card.large,
+      .bento-card.wide {
+        grid-column: span 1;
+        grid-row: span 1;
+        height: 240px;
+      }
+      .bento-card.large .bento-title {
+        font-size: 20px;
+      }
+      .featured-title {
+        font-size: 2rem;
+      }
+      .featured-video {
+        height: 80vh;
+        min-height: 500px;
+      }
+      .filter-tags {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px;
+      }
+      .video-card-v2 {
+        width: 280px;
+      }
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+      .category-grid-item {
+        height: 160px;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .featured-title {
+        font-size: 1.75rem;
+      }
+      .featured-meta {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .video-card-v2 {
+        width: 260px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .scroll-row-title {
+        font-size: 1.25rem;
+      }
+    }
+    
+    /* ============================================
+       CINEMATIC EXPLORE PAGE - PREMIUM REDESIGN
+       ============================================ */
+    
+    .explore-page {
+      font-family: 'Open Sans', sans-serif;
+      padding-top: var(--nav-height);
+      min-height: 100vh;
+      background: var(--bg-primary);
+    }
+    
+    .explore-page h1, .explore-page h2, .explore-page h3,
+    .explore-title, .featured-title, .scroll-row-title,
+    .category-title, .cat-grid-title, .footer-col-title {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    /* ===== FULL-VIEWPORT CINEMATIC HERO ===== */
+    .featured-section {
+      position: relative;
+      width: 100vw;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .featured-video {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #003835;
+    }
+    
+    .featured-video::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to top, #00403d 0%, rgba(0,64,61,0.6) 40%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .featured-video::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .featured-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .featured-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-2xl);
+      z-index: 2;
+      transition: all 0.5s ease;
+    }
+    
+    .featured-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-lg);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .featured-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: var(--space-md);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      color: rgba(255,255,255,0.9);
+      font-size: var(--text-base);
+      font-weight: 500;
+      margin-bottom: var(--space-xl);
+    }
+    
+    .featured-play {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+    }
+    
+    .featured-play:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 60px rgba(255,204,0,0.5), 0 0 120px rgba(255,204,0,0.2);
+    }
+    
+    .featured-play svg {
+      width: 32px;
+      height: 32px;
+      color: var(--primary);
+      margin-left: 4px;
+    }
+    
+    /* Scroll hint at bottom of hero */
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounceDown 2s ease infinite;
+    }
+    
+    .scroll-hint svg {
+      width: 20px;
+      height: 20px;
+    }
+    
+    @keyframes bounceDown {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    
+    /* ===== FLOATING FILTER BAR ===== */
+    .filter-bar-wrap {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 100;
+      padding: var(--space-md) 0;
+      margin-bottom: var(--space-xl);
+      transition: all 0.3s ease;
+    }
+    
+    .filter-bar-wrap.scrolled {
+      background: rgba(0, 64, 61, 0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    
+    .filter-tag {
+      padding: 10px 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px;
+      color: rgba(255,255,255,0.6);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      font-family: 'Open Sans', sans-serif;
+    }
+    
+    .filter-tag:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.15);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+    
+    .filter-tag.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(255,204,0,0.25);
+    }
+    
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-lg);
+      padding: 0 4px;
+    }
+    
+    .section-header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+    }
+    
+    .scroll-row-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    
+    .scroll-row-link {
+      font-size: var(--text-sm);
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,204,0,0.2);
+    }
+    
+    .scroll-row-link:hover {
+      gap: 8px;
+      background: rgba(255,204,0,0.1);
+      border-color: rgba(255,204,0,0.4);
+    }
+    
+    /* ===== BENTO GRID - EDITOR'S PICKS ===== */
+    .bento-section {
+      margin-bottom: var(--space-3xl);
+    }
+    
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 16px;
+    }
+    
+    .bento-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #003835;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .bento-card:hover {
+      transform: scale(1.02);
+      border-color: rgba(255,204,0,0.2);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+      z-index: 5;
+    }
+    
+    .bento-card.large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    
+    .bento-card.wide {
+      grid-column: span 2;
+    }
+    
+    .bento-card video,
+    .bento-card .bento-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .bento-card:hover video,
+    .bento-card:hover .bento-thumb {
+      transform: scale(1.08);
+    }
+    
+    .bento-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 40%, transparent 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      transition: all 0.4s ease;
+    }
+    
+    .bento-card:hover .bento-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 80%);
+    }
+    
+    .bento-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 5px 12px;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+    
+    .bento-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .bento-card.large .bento-title {
+      font-size: 28px;
+      -webkit-line-clamp: 3;
+    }
+    
+    .bento-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+    
+    .bento-meta .creator-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    
+    .bento-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255,204,0,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+    }
+    
+    .bento-card:hover .bento-play {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    
+    .bento-play svg {
+      width: 24px;
+      height: 24px;
+      color: var(--primary);
+      margin-left: 3px;
+    }
+    
+    /* ===== HORIZONTAL SCROLL ROWS ===== */
+    .scroll-section {
+      margin-bottom: var(--space-3xl);
+      position: relative;
+    }
+    
+    .scroll-row-wrap {
+      position: relative;
+    }
+    
+    .scroll-row {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 8px 4px 32px;
+      margin: -8px -4px -32px;
+    }
+    
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .scroll-nav {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(0,64,61,0.95);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      opacity: 0;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    
+    .scroll-section:hover .scroll-nav {
+      opacity: 1;
+    }
+    
+    .scroll-nav:hover {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .scroll-nav.prev { left: -26px; }
+    .scroll-nav.next { right: -26px; }
+    
+    /* ===== VIDEO CARD V4 - PREMIUM ===== */
+    .video-card-v2 {
+      flex: 0 0 auto;
+      width: 380px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      scroll-snap-align: start;
+    }
+    
+    .video-card-v2:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,204,0,0.15);
+      border-color: rgba(255,204,0,0.3);
+      z-index: 10;
+    }
+    
+    .video-card-v2 .thumbnail-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #003835;
+    }
+    
+    .video-card-v2 .thumbnail-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .video-card-v2:hover .thumbnail-wrap video {
+      transform: scale(1.12);
+    }
+    
+    .duration-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      background: rgba(0,0,0,0.9);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      z-index: 2;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
+    
+    .staff-pick-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 14px;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 10px;
+      z-index: 2;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .video-card-v2:hover .play-overlay {
+      opacity: 1;
+    }
+    
+    .play-overlay svg {
+      width: 56px;
+      height: 56px;
+      color: var(--accent);
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+      transform: scale(0.8);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .video-card-v2:hover .play-overlay svg {
+      transform: scale(1);
+    }
+    
+    .video-card-v2 .card-info {
+      padding: 20px;
+    }
+    
+    .video-card-v2 .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .video-card-v2 .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .video-card-v2 .card-creator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .video-card-v2 .creator-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    
+    /* ===== CATEGORY GRID - VISUAL ===== */
+    .category-grid-section {
+      margin-bottom: var(--space-3xl);
+    }
+    
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    
+    .category-grid-item {
+      position: relative;
+      height: 200px;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    .category-grid-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .category-grid-item:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .category-grid-item:nth-child(1) {
+      background: linear-gradient(135deg, #ffcc00 0%, #e6b800 100%);
+    }
+    .category-grid-item:nth-child(1):hover {
+      box-shadow: 0 32px 64px rgba(255,204,0,0.3);
+    }
+    
+    .category-grid-item:nth-child(2) {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f0e8 100%);
+    }
+    .category-grid-item:nth-child(2):hover {
+      box-shadow: 0 32px 64px rgba(255,255,255,0.2);
+    }
+    
+    .category-grid-item:nth-child(3) {
+      background: linear-gradient(135deg, #006b66 0%, #00403d 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .category-grid-item:nth-child(3):hover {
+      box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+    }
+    
+    .category-grid-item:nth-child(4) {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f0e8 100%);
+    }
+    .category-grid-item:nth-child(4):hover {
+      box-shadow: 0 32px 64px rgba(255,255,255,0.2);
+    }
+    
+    .category-grid-item:nth-child(5) {
+      background: linear-gradient(135deg, #ffcc00 0%, #e6b800 100%);
+    }
+    .category-grid-item:nth-child(5):hover {
+      box-shadow: 0 32px 64px rgba(255,204,0,0.3);
+    }
+    
+    .category-grid-item:nth-child(6) {
+      background: linear-gradient(135deg, #006b66 0%, #00403d 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .category-grid-item:nth-child(6):hover {
+      box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+    }
+    
+    .category-grid-item:nth-child(1) .cat-grid-title,
+    .category-grid-item:nth-child(1) .cat-grid-count,
+    .category-grid-item:nth-child(2) .cat-grid-title,
+    .category-grid-item:nth-child(2) .cat-grid-count,
+    .category-grid-item:nth-child(4) .cat-grid-title,
+    .category-grid-item:nth-child(4) .cat-grid-count,
+    .category-grid-item:nth-child(5) .cat-grid-title,
+    .category-grid-item:nth-child(5) .cat-grid-count {
+      color: var(--primary);
+    }
+
+    .category-grid-item:nth-child(3) .cat-grid-title,
+    .category-grid-item:nth-child(3) .cat-grid-count,
+    .category-grid-item:nth-child(6) .cat-grid-title,
+    .category-grid-item:nth-child(6) .cat-grid-count {
+      color: var(--white);
+    }
+    
+    .cat-grid-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: var(--text-xl);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    
+    .cat-grid-count {
+      font-size: var(--text-sm);
+      opacity: 0.75;
+      font-weight: 500;
+    }
+    
+    .cat-grid-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    
+    /* ===== FILTER TAGS ===== */
+    .filter-section {
+      margin-bottom: var(--space-xl);
+      padding: 0 4px;
+    }
+    
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .filter-tag {
+      padding: 10px 22px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px;
+      color: rgba(255,255,255,0.6);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      font-family: 'Open Sans', sans-serif;
+    }
+    
+    .filter-tag:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+
+    .filter-tag.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #00312e;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 5rem 0 2.5rem;
+      margin-top: var(--space-3xl);
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+    
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .footer-desc {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    
+    .footer-col-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 1.25rem;
+    }
+    
+    .footer-link {
+      display: block;
+      color: rgba(255,255,255,0.5);
+      font-size: var(--text-sm);
+      margin-bottom: 0.75rem;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    
+    .footer-link:hover {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+    
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    .footer-copy {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .footer-legal {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .footer-legal a {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .footer-legal a:hover {
+      color: var(--accent);
+    }
+    
+    /* ===== SKELETON LOADING ===== */
+    .skeleton-card {
+      flex: 0 0 auto;
+      width: 340px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    
+    .skeleton-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    
+    .skeleton-body {
+      padding: 16px;
+    }
+    
+    .skeleton-line {
+      height: 14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    
+    .skeleton-line.short {
+      width: 60%;
+      height: 12px;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    /* ===== ENTRANCE ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .scroll-section {
+      opacity: 0;
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
+    
+    .scroll-section:nth-child(1) { animation-delay: 0.1s; }
+    .scroll-section:nth-child(2) { animation-delay: 0.2s; }
+    .scroll-section:nth-child(3) { animation-delay: 0.3s; }
+    .scroll-section:nth-child(4) { animation-delay: 0.4s; }
+    .scroll-section:nth-child(5) { animation-delay: 0.5s; }
+  </style>
+</head>
+<body class="homepage">
+  
+  <!-- Header / Navigation -->
+  <header class="home-header" id="homeHeader">
+    <div class="container">
+      <nav class="home-nav">
+        <a href="index.html" class="nav-brand">
+          <span class="brand-mark"></span>
+          <span>StreamSphere</span>
+        </a>
+        
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="explore.html" class="nav-link active">Explore</a>
+          <a href="upload.html" class="nav-link">Upload</a>
+        </div>
+        
+        <div class="nav-actions" id="navActions">
+          <!-- Auth buttons injected by JS -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="explore-page">
+    <!-- Featured Hero Video Section -->
+    <section class="featured-section" id="featuredSection" style="display: none;">
+      <div class="featured-video" id="featuredVideo">
+        <video id="featuredVideoEl" muted preload="metadata" loop></video>
+        <div class="featured-overlay">
+          <div class="featured-content">
+            <span class="featured-badge">★ Featured</span>
+            <h2 class="featured-title" id="featuredTitle">Loading...</h2>
+            <div class="featured-meta">
+              <span id="featuredCreator">Creator</span>
+              <span>•</span>
+              <span id="featuredCategory">Category</span>
+            </div>
+            <button class="featured-play" id="featuredPlayBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="scroll-hint">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+      </div>
+    </section>
+    
+    <div class="container">
+      <!-- Floating Filter Bar -->
+      <div class="filter-bar-wrap" id="filterBarWrap">
+        <div class="filter-tags" id="categoryFilters">
+          <button class="filter-tag active" data-category="all">All</button>
+          <button class="filter-tag" data-category="Brand film">Brand Film</button>
+          <button class="filter-tag" data-category="Tutorial">Tutorial</button>
+          <button class="filter-tag" data-category="Product demo">Product Demo</button>
+          <button class="filter-tag" data-category="Event">Event</button>
+          <button class="filter-tag" data-category="Documentary">Documentary</button>
+          <button class="filter-tag" data-category="Other">Other</button>
+        </div>
+      </div>
+      
+      <!-- Editor's Picks - Bento Grid -->
+      <section class="bento-section" id="bentoSection" style="display: none;">
+        <div class="section-header">
+          <div class="section-header-title">
+            <span class="section-eyebrow">Curated</span>
+            <h2 class="scroll-row-title">Editor's Picks</h2>
+          </div>
+          <span class="scroll-row-link" onclick="filterCategory('all')">View all →</span>
+        </div>
+        <div class="bento-grid" id="bentoGrid"></div>
+      </section>
+      
+      <!-- Trending Now - Horizontal Scroll -->
+      <section class="scroll-section" id="trendingSection" style="display: none;">
+        <div class="section-header">
+          <div class="section-header-title">
+            <span class="section-eyebrow">Popular</span>
+            <h2 class="scroll-row-title">Trending Now</h2>
+          </div>
+          <span class="scroll-row-link" onclick="filterCategory('all')">View all →</span>
+        </div>
+        <div class="scroll-row-wrap">
+          <button class="scroll-nav prev" onclick="scrollRow('trendingRow', -1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="scroll-row" id="trendingRow"></div>
+          <button class="scroll-nav next" onclick="scrollRow('trendingRow', 1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+      
+      <!-- Recent Uploads - Horizontal Scroll -->
+      <section class="scroll-section" id="recentSection" style="display: none;">
+        <div class="section-header">
+          <div class="section-header-title">
+            <span class="section-eyebrow">Fresh</span>
+            <h2 class="scroll-row-title">Recent Uploads</h2>
+          </div>
+          <span class="scroll-row-link" onclick="filterCategory('all')">View all →</span>
+        </div>
+        <div class="scroll-row-wrap">
+          <button class="scroll-nav prev" onclick="scrollRow('recentRow', -1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="scroll-row" id="recentRow"></div>
+          <button class="scroll-nav next" onclick="scrollRow('recentRow', 1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+      
+      <!-- Category Grid -->
+      <section class="category-grid-section">
+        <div class="section-header">
+          <div class="section-header-title">
+            <span class="section-eyebrow">Discover</span>
+            <h2 class="scroll-row-title">Browse by Category</h2>
+          </div>
+        </div>
+        <div class="category-grid">
+          <div class="category-grid-item" onclick="filterCategory('Brand film')">
+            <div>
+              <div class="cat-grid-icon">🎬</div>
+              <div class="cat-grid-title">Brand Film</div>
+              <div class="cat-grid-count">Corporate stories</div>
+            </div>
+          </div>
+          <div class="category-grid-item" onclick="filterCategory('Tutorial')">
+            <div>
+              <div class="cat-grid-icon">📚</div>
+              <div class="cat-grid-title">Tutorial</div>
+              <div class="cat-grid-count">Learn & teach</div>
+            </div>
+          </div>
+          <div class="category-grid-item" onclick="filterCategory('Product demo')">
+            <div>
+              <div class="cat-grid-icon">📦</div>
+              <div class="cat-grid-title">Product Demo</div>
+              <div class="cat-grid-count">Showcase products</div>
+            </div>
+          </div>
+          <div class="category-grid-item" onclick="filterCategory('Event')">
+            <div>
+              <div class="cat-grid-icon">🎉</div>
+              <div class="cat-grid-title">Event</div>
+              <div class="cat-grid-count">Live moments</div>
+            </div>
+          </div>
+          <div class="category-grid-item" onclick="filterCategory('Documentary')">
+            <div>
+              <div class="cat-grid-icon">🎥</div>
+              <div class="cat-grid-title">Documentary</div>
+              <div class="cat-grid-count">Real stories</div>
+            </div>
+          </div>
+          <div class="category-grid-item" onclick="filterCategory('Other')">
+            <div>
+              <div class="cat-grid-icon">✨</div>
+              <div class="cat-grid-title">Other</div>
+              <div class="cat-grid-count">Everything else</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Legacy Grid (hidden, used for category filtering) -->
+      <div class="explore-layout" id="legacyLayout" style="display: none;">
+        <aside class="explore-sidebar">
+          <div class="sidebar-section">
+            <p class="sidebar-title">Browse</p>
+            <a class="sidebar-link active" onclick="setSort('recent')">
+              <span class="sidebar-icon">🕐</span>
+              <span>Most Recent</span>
+            </a>
+            <a class="sidebar-link" onclick="setSort('popular')">
+              <span class="sidebar-icon">🔥</span>
+              <span>Most Popular</span>
+            </a>
+            <a class="sidebar-link" onclick="setSort('trending')">
+              <span class="sidebar-icon">📈</span>
+              <span>Trending</span>
+            </a>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-title">My Content</p>
+            <a class="sidebar-link" href="profile.html">
+              <span class="sidebar-icon">👤</span>
+              <span>My Videos</span>
+            </a>
+            <a class="sidebar-link" href="upload.html">
+              <span class="sidebar-icon">📤</span>
+              <span>Upload New</span>
+            </a>
+          </div>
+        </aside>
+        <div class="explore-main">
+          <div class="explore-video-grid" id="exploreVideoGrid"></div>
+          <div class="pagination" id="pagination" style="display: none;">
+            <button class="page-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+            <span id="pageInfo" style="color: var(--text-muted); font-size: var(--text-sm);">Page 1 of 1</span>
+            <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark"></span>
+            <span>StreamSphere</span>
+          </div>
+          <p class="footer-desc">A premium video platform built for creators, teams, and professionals who care about quality.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Product</h4>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="explore.html" class="footer-link">Explore</a>
+          <a href="upload.html" class="footer-link">Upload</a>
+          <a href="profile.html" class="footer-link">Profile</a>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <a href="#" class="footer-link">Help Center</a>
+          <a href="#" class="footer-link">Contact</a>
+          <a href="#" class="footer-link">Feedback</a>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Legal</h4>
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 StreamSphere. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="frontend-api.js"></script>
+  <script>
+    // State
+    let currentPage = 1;
+    let totalPages = 1;
+    let currentCategory = 'all';
+    let currentSort = 'recent';
+    let currentTab = 'all';
+    let searchQuery = '';
+    
+    // Auth state management
+    function renderAuthNav() {
+      const navActions = document.getElementById('navActions');
+      const user = localStorage.getItem('user');
+      
+      if (user) {
+        const userData = JSON.parse(user);
+        const initial = userData.name ? userData.name.charAt(0).toUpperCase() : 'U';
+        navActions.innerHTML = `
+          <a href="profile.html" class="btn btn-icon" title="${userData.name || 'Profile'}" aria-label="Profile">
+            <span style="font-weight:700;font-size:16px;">${initial}</span>
+          </a>
+          <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        `;
+      } else {
+        navActions.innerHTML = `
+          <a href="auth.html" class="btn btn-primary">Login</a>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      renderAuthNav();
+      window.location.reload();
+    }
+
+    renderAuthNav();
+
+    // Header scroll effect
+    const header = document.getElementById('homeHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Category filter click
+    document.querySelectorAll('.filter-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+        currentCategory = tag.dataset.category;
+        currentPage = 1;
+        
+        if (currentCategory === 'all') {
+          // Show curated view
+          document.getElementById('legacyLayout').style.display = 'none';
+          document.getElementById('featuredSection').style.display = 'block';
+          document.getElementById('bentoSection').style.display = 'block';
+          document.getElementById('trendingSection').style.display = 'block';
+          document.getElementById('recentSection').style.display = 'block';
+          document.querySelector('.category-grid-section').style.display = 'block';
+          loadVideos();
+        } else {
+          // Show filtered grid
+          filterCategory(currentCategory);
+        }
+      });
+    });
+
+    // Sticky filter bar scroll effect
+    const filterBar = document.getElementById('filterBarWrap');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > window.innerHeight - 100) {
+        filterBar.classList.add('scrolled');
+      } else {
+        filterBar.classList.remove('scrolled');
+      }
+    });
+
+    // Section tabs
+    document.querySelectorAll('.section-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentTab = tab.dataset.tab;
+        currentPage = 1;
+        loadVideos();
+      });
+    });
+
+    // Sort function
+    function setSort(sort) {
+      currentSort = sort;
+      document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.closest('.sidebar-link').classList.add('active');
+      currentPage = 1;
+      loadVideos();
+    }
+
+    // Change page
+    function changePage(direction) {
+      const newPage = currentPage + direction;
+      if (newPage >= 1 && newPage <= totalPages) {
+        currentPage = newPage;
+        loadVideos();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Horizontal scroll navigation
+    function scrollRow(rowId, direction) {
+      const row = document.getElementById(rowId);
+      if (row) {
+        const scrollAmount = direction * (row.querySelector('.video-card-v2')?.offsetWidth + 20 || 400);
+        row.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+
+    // Create horizontal card HTML
+    function createHorizontalCard(video, isStaffPick) {
+      const videoUrl = video.videoUrl || video.video_url || '';
+      const creator = video.uploadedBy?.name || video.uploader_name || 'Creator';
+      const initial = creator.charAt(0).toUpperCase();
+      const dateStr = new Date(video.createdAt || video.created_at).toLocaleDateString();
+      const duration = '3:42'; // placeholder
+      
+      const card = document.createElement('article');
+      card.className = 'video-card-v2';
+      
+      card.innerHTML = `
+        <div class="thumbnail-wrap">
+          <video src="http://localhost:3000${videoUrl}" muted preload="metadata" poster=""></video>
+          ${isStaffPick ? '<span class="staff-pick-badge">Staff Pick</span>' : ''}
+          <span class="duration-badge">${duration}</span>
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">${video.title}</h3>
+          <div class="card-meta">
+            <span class="card-creator">
+              <span class="creator-avatar">${initial}</span>
+              <span>${creator}</span>
+            </span>
+            <span>${dateStr}</span>
+          </div>
+        </div>
+      `;
+      
+      const videoEl = card.querySelector('video');
+      card.addEventListener('mouseenter', () => {
+        videoEl.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        videoEl.pause();
+        videoEl.currentTime = 0;
+      });
+      card.addEventListener('click', () => {
+        alert(`Playing: ${video.title}`);
+      });
+      
+      return card;
+    }
+
+    // Create bento card
+    function createBentoCard(video, size, isStaffPick) {
+      const videoUrl = video.videoUrl || video.video_url || '';
+      const creator = video.uploadedBy?.name || video.uploader_name || 'Creator';
+      const initial = creator.charAt(0).toUpperCase();
+      const dateStr = new Date(video.createdAt || video.created_at).toLocaleDateString();
+      
+      const card = document.createElement('div');
+      card.className = `bento-card ${size}`;
+      
+      card.innerHTML = `
+        <video class="bento-thumb" src="http://localhost:3000${videoUrl}" muted preload="metadata"></video>
+        ${isStaffPick ? '<span class="bento-badge">Staff Pick</span>' : ''}
+        <div class="bento-play">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="bento-overlay">
+          <div class="bento-title">${video.title}</div>
+          <div class="bento-meta">
+            <span class="creator-avatar">${initial}</span>
+            <span>${creator}</span>
+            <span style="opacity:0.5;">•</span>
+            <span>${dateStr}</span>
+          </div>
+        </div>
+      `;
+      
+      const videoEl = card.querySelector('video');
+      card.addEventListener('mouseenter', () => {
+        videoEl.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        videoEl.pause();
+        videoEl.currentTime = 0;
+      });
+      card.addEventListener('click', () => {
+        alert(`Playing: ${video.title}`);
+      });
+      
+      return card;
+    }
+
+    // Load videos and distribute into sections
+    async function loadVideos() {
+      const bentoGrid = document.getElementById('bentoGrid');
+      const trendingRow = document.getElementById('trendingRow');
+      const recentRow = document.getElementById('recentRow');
+      const featuredSection = document.getElementById('featuredSection');
+      const bentoSection = document.getElementById('bentoSection');
+      const trendingSection = document.getElementById('trendingSection');
+      const recentSection = document.getElementById('recentSection');
+      
+      // Show skeleton loading
+      const skeletonCard = `
+        <div class="video-card-v2" style="opacity: 0.5;">
+          <div class="thumbnail-wrap" style="background: var(--surface);"></div>
+          <div class="card-info">
+            <div style="height: 16px; background: var(--surface); border-radius: 4px; margin-bottom: 8px;"></div>
+            <div style="height: 12px; background: var(--surface); border-radius: 4px; width: 60%;"></div>
+          </div>
+        </div>
+      `;
+      
+      const skeletonBento = `
+        <div class="bento-card large" style="background: var(--surface); opacity: 0.5;"></div>
+        <div class="bento-card" style="background: var(--surface); opacity: 0.5;"></div>
+        <div class="bento-card" style="background: var(--surface); opacity: 0.5;"></div>
+        <div class="bento-card" style="background: var(--surface); opacity: 0.5;"></div>
+        <div class="bento-card" style="background: var(--surface); opacity: 0.5;"></div>
+      `;
+      
+      bentoGrid.innerHTML = skeletonBento;
+      trendingRow.innerHTML = skeletonCard.repeat(4);
+      recentRow.innerHTML = skeletonCard.repeat(4);
+
+      try {
+        const url = `http://localhost:3000/api/videos?page=1&limit=20`;
+        const response = await fetch(url);
+        const data = await response.json();
+        const videos = data.videos || [];
+
+        if (!videos.length) {
+          bentoSection.style.display = 'none';
+          trendingSection.style.display = 'none';
+          recentSection.style.display = 'none';
+          return;
+        }
+
+        // Set featured video (first video)
+        if (videos[0]) {
+          const featured = videos[0];
+          const featuredVideoEl = document.getElementById('featuredVideoEl');
+          const featuredTitle = document.getElementById('featuredTitle');
+          const featuredCreator = document.getElementById('featuredCreator');
+          const featuredCategory = document.getElementById('featuredCategory');
+          
+          featuredVideoEl.src = `http://localhost:3000${featured.videoUrl || featured.video_url || ''}`;
+          featuredTitle.textContent = featured.title;
+          featuredCreator.textContent = featured.uploadedBy?.name || featured.uploader_name || 'Creator';
+          featuredCategory.textContent = featured.category || 'Video';
+          featuredSection.style.display = 'block';
+          
+          document.getElementById('featuredVideo').addEventListener('mouseenter', () => {
+            featuredVideoEl.play().catch(() => {});
+          });
+          document.getElementById('featuredVideo').addEventListener('mouseleave', () => {
+            featuredVideoEl.pause();
+            featuredVideoEl.currentTime = 0;
+          });
+          document.getElementById('featuredPlayBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            alert(`Playing: ${featured.title}`);
+          });
+        }
+
+        // Distribute videos into sections
+        const shuffled = [...videos].sort(() => Math.random() - 0.5);
+        const bentoVideos = shuffled.slice(0, Math.min(6, videos.length));
+        const trending = videos.slice(0, Math.min(8, videos.length));
+        const recent = [...videos].reverse().slice(0, Math.min(8, videos.length));
+
+        // Bento Grid - 2 large + 4 small
+        bentoGrid.innerHTML = '';
+        const bentoSizes = ['large', 'large', '', '', '', ''];
+        bentoVideos.forEach((video, i) => {
+          bentoGrid.appendChild(createBentoCard(video, bentoSizes[i] || '', i < 2));
+        });
+        bentoSection.style.display = 'block';
+
+        // Trending row
+        trendingRow.innerHTML = '';
+        trending.forEach(video => {
+          trendingRow.appendChild(createHorizontalCard(video, false));
+        });
+        trendingSection.style.display = 'block';
+
+        // Recent row
+        recentRow.innerHTML = '';
+        recent.forEach(video => {
+          recentRow.appendChild(createHorizontalCard(video, false));
+        });
+        recentSection.style.display = 'block';
+
+      } catch (error) {
+        console.error('Error loading videos:', error);
+        bentoSection.style.display = 'none';
+        trendingSection.style.display = 'none';
+        recentSection.style.display = 'none';
+      }
+    }
+
+    // Filter category handler
+    function filterCategory(category) {
+      currentCategory = category;
+      // Reset filter buttons
+      document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+      const targetBtn = document.querySelector(`[data-category="${category}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+      
+      // Show legacy grid for filtered view
+      document.getElementById('legacyLayout').style.display = 'grid';
+      document.getElementById('featuredSection').style.display = 'none';
+      document.getElementById('bentoSection').style.display = 'none';
+      document.getElementById('trendingSection').style.display = 'none';
+      document.getElementById('recentSection').style.display = 'none';
+      document.querySelector('.category-grid-section').style.display = 'none';
+      
+      // Load filtered grid
+      loadFilteredGrid();
+    }
+
+    async function loadFilteredGrid() {
+      const grid = document.getElementById('exploreVideoGrid');
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-state-icon">⟳</div>
+          <h3>Loading videos...</h3>
+        </div>
+      `;
+
+      try {
+        let url = `http://localhost:3000/api/videos?page=${currentPage}&limit=12`;
+        if (currentCategory !== 'all') {
+          url += `&category=${encodeURIComponent(currentCategory)}`;
+        }
+        const response = await fetch(url);
+        const data = await response.json();
+        const videos = data.videos || [];
+        totalPages = data.totalPages || 1;
+
+        document.getElementById('pagination').style.display = totalPages > 1 ? 'flex' : 'none';
+        document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('prevBtn').disabled = currentPage === 1;
+        document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+        if (!videos.length) {
+          grid.innerHTML = `
+            <div class="no-results">
+              <div class="no-results-icon">🔍</div>
+              <h3>No videos found</h3>
+              <p style="color: var(--text-muted);">Try adjusting your filters</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = '';
+        videos.forEach((video, index) => {
+          const card = document.createElement('article');
+          card.className = 'video-card';
+          card.style.animation = `fadeInUp 0.5s ease-out forwards ${index * 0.08}s`;
+          card.style.opacity = '0';
+          const videoUrl = video.videoUrl || video.video_url || '';
+          card.innerHTML = `
+            <div class="video-thumbnail">
+              <video src="http://localhost:3000${videoUrl}" muted preload="metadata"></video>
+              <span class="video-category">${video.category || 'Video'}</span>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">${video.title}</h3>
+              <div class="video-meta">
+                <span class="video-author">
+                  <span class="author-avatar"></span>
+                  <span>${video.uploadedBy?.name || video.uploader_name || 'Creator'}</span>
+                </span>
+                <span>${new Date(video.createdAt || video.created_at).toLocaleDateString()}</span>
+              </div>
+            </div>
+          `;
+          const videoEl = card.querySelector('video');
+          card.addEventListener('mouseenter', () => { videoEl.play().catch(() => {}); });
+          card.addEventListener('mouseleave', () => { videoEl.pause(); videoEl.currentTime = 0; });
+          card.addEventListener('click', () => { alert(`Playing: ${video.title}`); });
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        grid.innerHTML = `
+          <div class="no-results" style="grid-column: 1 / -1;">
+            <div class="no-results-icon">⚠️</div>
+            <h3>Unable to load videos</h3>
+          </div>
+        `;
+      }
+    }
+
+    // Initial load
+    loadVideos();
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'auth.html';
+    }
+  </script>
+</body>
+</html>

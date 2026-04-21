@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamSphere - Premium Video Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home-dark.css">
+</head>
+<body class="homepage">
+  
+  <!-- Header / Navigation -->
+  <header class="home-header" id="homeHeader">
+    <div class="container">
+      <nav class="home-nav">
+        <a href="index.html" class="nav-brand">
+          <span class="brand-mark"></span>
+          <span>StreamSphere</span>
+        </a>
+        
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="explore.html" class="nav-link">Explore</a>
+          <a href="upload.html" class="nav-link">Upload</a>
+        </div>
+        
+        <div class="nav-actions" id="navActions">
+          <!-- Auth buttons injected by JS -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow animate-fade-in">
+              <span>✦</span>
+              <span>Premium Video Platform</span>
+            </div>
+            
+            <h1 class="hero-title animate-fade-in animate-delay-1">
+              Create, share, and <span>discover</span> exceptional video content
+            </h1>
+            
+            <p class="hero-description animate-fade-in animate-delay-2">
+              A creator-first platform designed for filmmakers, storytellers, and brands. 
+              Experience video the way it was meant to be — cinematic, immersive, and beautifully presented.
+            </p>
+            
+            <div class="hero-actions animate-fade-in animate-delay-3">
+              <a href="upload.html" class="btn btn-primary btn-lg">
+                <span>Start Creating</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="explore.html" class="btn btn-secondary btn-lg">Explore Content</a>
+            </div>
+            
+            <div class="hero-stats animate-fade-in animate-delay-4">
+              <div class="stat-item">
+                <span class="stat-value">4K</span>
+                <span class="stat-label">Ultra HD Support</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">0%</span>
+                <span class="stat-label">Ad-Free Experience</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">∞</span>
+                <span class="stat-label">Creative Freedom</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="hero-visual animate-fade-in animate-delay-2">
+            <div class="hero-video-container">
+              <div class="hero-video-wrapper">
+                <video id="heroVideo" muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover;">
+                  <source src="assets/video/130787-748398315.mp4" type="video/mp4">
+                </video>
+                <div class="hero-video-overlay"></div>
+                <button class="play-button" id="playBtn" aria-label="Play video">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </button>
+                <div class="video-badges">
+                  <span class="badge">4K</span>
+                  <span class="badge">HDR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+      <div class="container">
+        <div class="trust-header">
+          <p>Trusted by creative teams worldwide</p>
+        </div>
+        <div class="trust-logos">
+          <span class="trust-logo">NorthFrame</span>
+          <span class="trust-logo">Studio Grid</span>
+          <span class="trust-logo">Pixelraft</span>
+          <span class="trust-logo">SignalHouse</span>
+          <span class="trust-logo">Motion Dock</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Videos Section -->
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Featured Content</p>
+            <h2 class="section-title">Discover exceptional videos</h2>
+            <p class="section-description">Handpicked selections from our community of creators, filmmakers, and visual storytellers.</p>
+          </div>
+          <a href="explore.html" class="btn btn-secondary">
+            View All
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        
+        <div class="video-grid" id="featuredVideoGrid">
+          <div class="empty-state" id="videoLoadingState">
+            <div class="empty-state-icon">⟳</div>
+            <h3>Loading featured videos</h3>
+            <p>Discovering the best content from our creators...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Browse</p>
+            <h2 class="section-title">Explore by category</h2>
+            <p class="section-description">Find exactly what you're looking for across our curated collections.</p>
+          </div>
+        </div>
+        
+        <div class="categories-grid">
+          <a href="explore.html" class="category-card yellow">
+            <div class="category-icon">🎬</div>
+            <h3 class="category-title">Film & Documentary</h3>
+            <p class="category-description">Long-form visual stories, cinematic showcases, and documentary filmmaking.</p>
+            <span class="category-count">Explore →</span>
+          </a>
+          
+          <a href="explore.html" class="category-card white">
+            <div class="category-icon">✨</div>
+            <h3 class="category-title">Animation & Motion</h3>
+            <p class="category-description">Studio reels, motion graphics, title sequences, and design systems.</p>
+            <span class="category-count">Explore →</span>
+          </a>
+          
+          <a href="explore.html" class="category-card">
+            <div class="category-icon">💼</div>
+            <h3 class="category-title">Business Stories</h3>
+            <p class="category-description">Case studies, campaign films, product demos, and internal communications.</p>
+            <span class="category-count">Explore →</span>
+          </a>
+          
+          <a href="explore.html" class="category-card white">
+            <div class="category-icon">🎓</div>
+            <h3 class="category-title">Education</h3>
+            <p class="category-description">Masterclasses, tutorials, explainers, and premium learning content.</p>
+            <span class="category-count">Explore →</span>
+          </a>
+          
+          <a href="explore.html" class="category-card yellow">
+            <div class="category-icon">🎪</div>
+            <h3 class="category-title">Events</h3>
+            <p class="category-description">Conferences, product launches, livestreams, and event archives.</p>
+            <span class="category-count">Explore →</span>
+          </a>
+          
+          <a href="explore.html" class="category-card">
+            <div class="category-icon">🚀</div>
+            <h3 class="category-title">Technology</h3>
+            <p class="category-description">Product deep-dives, tech reviews, launch recaps, and walkthroughs.</p>
+            <span class="category-count">Explore →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section bg-white-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Platform</p>
+            <h2 class="section-title">Built for creators</h2>
+            <p class="section-description">Professional tools and features designed to elevate your video content.</p>
+          </div>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card yellow">
+            <div class="feature-icon">📤</div>
+            <h3 class="feature-title">Effortless Upload</h3>
+            <p class="feature-description">Drag-and-drop uploads with support for 4K, HDR, and all major formats. Fast, reliable, and built for professionals.</p>
+          </div>
+          
+          <div class="feature-card white">
+            <div class="feature-icon">🎨</div>
+            <h3 class="feature-title">Beautiful Player</h3>
+            <p class="feature-description">A minimalist, customizable video player that puts your content front and center without distractions.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3 class="feature-title">Privacy Controls</h3>
+            <p class="feature-description">Public, private, or unlisted — you control who sees your content. Password protection coming soon.</p>
+          </div>
+          
+          <div class="feature-card white">
+            <div class="feature-icon">📊</div>
+            <h3 class="feature-title">Analytics</h3>
+            <p class="feature-description">Track views, engagement, and audience insights to understand how your content performs.</p>
+          </div>
+          
+          <div class="feature-card yellow">
+            <div class="feature-icon">🔗</div>
+            <h3 class="feature-title">Easy Sharing</h3>
+            <p class="feature-description">Share your videos anywhere with custom links, embed codes, and social integration.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3 class="feature-title">Lightning Fast</h3>
+            <p class="feature-description">Global CDN delivery ensures your videos load instantly, anywhere in the world.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section bg-yellow-section">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-content">
+            <div class="cta-text">
+              <h2>Ready to share your story?</h2>
+              <p>Join thousands of creators who trust StreamSphere to host and share their video content. Start uploading today.</p>
+            </div>
+            <div class="cta-actions">
+              <a href="upload.html" class="btn btn-primary btn-lg">Start Creating</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); padding: 4rem 0 2rem; margin-top: auto;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+            <span class="brand-mark" style="width: 32px; height: 32px;"></span>
+            <span style="font-weight: 800; font-size: 1.25rem; color: #000000;">StreamSphere</span>
+          </div>
+          <p style="color: rgba(0,0,0,0.55); font-size: 0.875rem; line-height: 1.7; max-width: 280px;">
+            A premium video platform for creators, filmmakers, and brands who demand excellence.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; color: #000000;">Product</h4>
+          <a href="features.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Features</a>
+          <a href="upload.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Upload</a>
+          <a href="pricing.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Pricing</a>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; color: #000000;">Explore</h4>
+          <a href="explore.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Trending</a>
+          <a href="categories.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Categories</a>
+          <a href="profile.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Creators</a>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; color: #000000;">Company</h4>
+          <a href="about.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">About</a>
+          <a href="contact.html" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Contact</a>
+          <a href="#" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Careers</a>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; color: #000000;">Support</h4>
+          <a href="#" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Help Center</a>
+          <a href="#" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Guidelines</a>
+          <a href="#" style="display: block; color: rgba(0,0,0,0.55); font-size: 0.875rem; margin-bottom: 0.5rem; transition: color 0.2s;">Status</a>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border-subtle);">
+        <span style="font-size: 0.875rem; color: rgba(0,0,0,0.55);">© 2026 StreamSphere. All rights reserved.</span>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#" style="font-size: 0.875rem; color: rgba(0,0,0,0.55); transition: color 0.2s;">Privacy</a>
+          <a href="#" style="font-size: 0.875rem; color: rgba(0,0,0,0.55); transition: color 0.2s;">Terms</a>
+          <a href="#" style="font-size: 0.875rem; color: rgba(0,0,0,0.55); transition: color 0.2s;">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="frontend-api.js"></script>
+  <script>
+    // Display user initial in profile icon
+    const currentUser = localStorage.getItem("user");
+    if (currentUser) {
+      const userData = JSON.parse(currentUser);
+      const profileIcon = document.querySelector('.btn-icon[href="profile.html"]');
+      if (profileIcon && userData.name) {
+        const initial = userData.name.charAt(0).toUpperCase();
+        profileIcon.innerHTML = `<span style="font-weight: 700; font-size: 16px;">${initial}</span>`;
+        profileIcon.title = userData.name;
+      }
+    }
+
+    // Header scroll effect
+    const header = document.getElementById('homeHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Hero video play/pause
+    const heroVideo = document.getElementById('heroVideo');
+    const playBtn = document.getElementById('playBtn');
+    
+    if (heroVideo && playBtn) {
+      // Handle video errors
+      heroVideo.addEventListener('error', (e) => {
+        console.log('Video error:', e);
+        playBtn.style.display = 'none';
+      });
+      
+      // Load video metadata first
+      heroVideo.addEventListener('loadedmetadata', () => {
+        console.log('Video loaded successfully');
+      });
+      
+      playBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        if (heroVideo.paused) {
+          const playPromise = heroVideo.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              playBtn.style.opacity = '0';
+              playBtn.style.pointerEvents = 'none';
+            }).catch(err => {
+              console.log('Play failed:', err);
+            });
+          }
+        } else {
+          heroVideo.pause();
+          playBtn.style.opacity = '1';
+          playBtn.style.pointerEvents = 'auto';
+        }
+      });
+
+      heroVideo.addEventListener('play', () => {
+        playBtn.style.opacity = '0';
+        playBtn.style.pointerEvents = 'none';
+      });
+
+      heroVideo.addEventListener('pause', () => {
+        playBtn.style.opacity = '1';
+        playBtn.style.pointerEvents = 'auto';
+      });
+      
+      // Click on video to pause
+      heroVideo.addEventListener('click', () => {
+        if (!heroVideo.paused) {
+          heroVideo.pause();
+        }
+      });
+    }
+
+    // Load featured videos
+    const featuredVideoGrid = document.getElementById('featuredVideoGrid');
+    
+    async function loadFeaturedVideos() {
+      try {
+        const response = await fetch('http://localhost:3000/api/videos?page=1&limit=8');
+        const data = await response.json();
+        const videos = data.videos || [];
+
+        if (!videos.length) {
+          featuredVideoGrid.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">🎥</div>
+              <h3>No videos yet</h3>
+              <p>Be the first to upload and share your creative work with the world.</p>
+              <a href="upload.html" class="btn btn-primary" style="margin-top: 1rem;">Upload Video</a>
+            </div>
+          `;
+        } else {
+          featuredVideoGrid.innerHTML = '';
+          videos.forEach((video, index) => {
+            const card = document.createElement('article');
+            card.className = 'video-card';
+            card.style.animation = `fadeInUp 0.5s ease-out forwards ${index * 0.1}s`;
+            card.style.opacity = '0';
+            
+            card.innerHTML = `
+              <div class="video-thumbnail">
+                <video src="http://localhost:3000${video.videoUrl}" muted preload="metadata"></video>
+                <span class="video-category">${video.category || 'Video'}</span>
+              </div>
+              <div class="video-info">
+                <h3 class="video-title">${video.title}</h3>
+                <div class="video-meta">
+                  <span class="video-author">
+                    <span class="author-avatar"></span>
+                    <span>${video.uploadedBy?.name || 'Creator'}</span>
+                  </span>
+                  <span>${new Date(video.createdAt).toLocaleDateString()}</span>
+                </div>
+              </div>
+            `;
+            
+            // Hover effect - play video
+            const videoEl = card.querySelector('video');
+            card.addEventListener('mouseenter', () => {
+              videoEl.play().catch(() => {});
+            });
+            card.addEventListener('mouseleave', () => {
+              videoEl.pause();
+              videoEl.currentTime = 0;
+            });
+            
+            // Click to watch
+            card.addEventListener('click', () => {
+              window.location.href = `index.html#watch`;
+            });
+            
+            featuredVideoGrid.appendChild(card);
+          });
+        }
+      } catch (error) {
+        featuredVideoGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon">⚠️</div>
+            <h3>Unable to load videos</h3>
+            <p>Please make sure the server is running and try again.</p>
+          </div>
+        `;
+      }
+    }
+
+    loadFeaturedVideos();
+
+    // Auth state management
+    function renderAuthNav() {
+      const navActions = document.getElementById('navActions');
+      const user = localStorage.getItem('user');
+      
+      if (user) {
+        const userData = JSON.parse(user);
+        const initial = userData.name ? userData.name.charAt(0).toUpperCase() : 'U';
+        navActions.innerHTML = `
+          <a href="profile.html" class="btn btn-icon" title="${userData.name || 'Profile'}" aria-label="Profile">
+            <span style="font-weight:700;font-size:16px;">${initial}</span>
+          </a>
+          <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        `;
+      } else {
+        navActions.innerHTML = `
+          <a href="auth.html" class="btn btn-primary">Login</a>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      renderAuthNav();
+      window.location.reload();
+    }
+
+    renderAuthNav();
+  </script>
+</body>
+</html>
