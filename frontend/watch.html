@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamSphere | Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#00403d;--primary-dark:#003530;--accent:#ffcc00;--accent-dark:#e6b800;--white:#ffffff;--black:#000000;--dark-bg:#0a0f0f;--text-light:#ffffff;--text-dark:#000000;
+      --brand:#00403d;--accent:#ffcc00;--bg:#0a0f0f;--surface:#111815;--surface-2:#1a201e;--surface-3:#242b28;--text:#ffffff;--muted:rgba(255,255,255,0.55);--border:rgba(255,255,255,0.08);--shadow:0 20px 50px rgba(0,0,0,0.5);--radius:22px;--transition:220ms cubic-bezier(.16,1,.3,1)
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:'Open Sans',system-ui,sans-serif;background:var(--bg);color:var(--text)} a{color:inherit;text-decoration:none} button,input,textarea,select{font:inherit}
+    h1,h2,h3,h4{font-family:'Poppins',sans-serif;margin:0;letter-spacing:-.02em}
+
+    /* ===== NAVBAR ===== */
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(0,64,61,0.92);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);height:60px}
+    .container{width:min(1240px,calc(100% - 32px));margin:0 auto}
+    .nav{height:60px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--white)}
+    .brand-mark{width:30px;height:30px;border-radius:10px;background:var(--accent);position:relative}.brand-mark::before{content:"";position:absolute;inset:6px;border-radius:6px;background:var(--primary);clip-path:polygon(0 0,100% 0,64% 100%,0 100%)}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-links a{color:rgba(255,255,255,0.6);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;transition:all var(--transition)}
+    .nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.1)}
+    .nav-links a.active{color:var(--primary);background:var(--accent);font-weight:700}
+    .btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;transition:all var(--transition);font-size:14px}
+    .btn-primary{background:var(--primary);color:var(--white);transition:all .3s ease}.btn-primary:hover{background:var(--accent);color:var(--black);transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,204,0,0.3)}
+    .btn-secondary{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.15)}
+    .btn-secondary:hover{background:var(--primary);border-color:var(--primary);color:var(--white)}
+
+    /* ===== MAIN CONTENT ===== */
+    main{padding-top:60px;min-height:100vh}
+    .watch-layout{display:grid;grid-template-columns:1fr 380px;gap:24px;max-width:1600px;margin:0 auto;padding:32px 16px}
+
+    /* ===== VIDEO PLAYER ===== */
+    .video-section{background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+    .video-player{width:100%;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center}
+    .video-player video{width:100%;height:100%;object-fit:contain}
+    .video-details{padding:24px}
+    .video-title{font-size:1.6rem;font-weight:800;margin-bottom:12px;line-height:1.3}
+    .video-meta{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px;margin-bottom:16px;flex-wrap:wrap}
+    .video-meta span{display:flex;align-items:center;gap:6px}
+    .video-description{color:var(--muted);line-height:1.7;font-size:15px;padding:20px;background:var(--surface-2);border-radius:16px;border:1px solid var(--border)}
+
+    /* ===== SIDEBAR ===== */
+    .sidebar-section h3{font-size:1.2rem;font-weight:700;margin-bottom:16px}
+    .sidebar-video{display:flex;gap:12px;margin-bottom:16px;padding:12px;background:var(--surface);border-radius:16px;border:1px solid var(--border);cursor:pointer;transition:all var(--transition)}
+    .sidebar-video:hover{border-color:rgba(255,255,255,0.15);transform:translateX(4px)}
+    .sidebar-thumb{width:160px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#103837,#0a5753 50%,#1a3a38 100%)}
+    .sidebar-thumb video{width:100%;height:100%;object-fit:cover}
+    .sidebar-info{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .sidebar-title{font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .sidebar-meta{font-size:13px;color:var(--muted)}
+
+    /* ===== LOADING & ERROR ===== */
+    .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px}
+    .spinner{width:48px;height:48px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .error-state{text-align:center;padding:80px 20px}
+    .error-state h2{font-size:2rem;margin-bottom:12px}
+    .error-state p{color:var(--muted);margin-bottom:24px}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:1024px){
+      .watch-layout{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+    @media (max-width:640px){
+      .video-title{font-size:1.3rem}
+      .watch-layout{padding:16px 8px}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html"><span class="brand-mark"></span><span>StreamSphere</span></a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="explore.html">Explore</a>
+          <a href="upload.html">Upload</a>
+          <a href="profile.html">Profile</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <a href="upload.html" class="btn btn-primary">Upload</a>
+          <button class="btn btn-secondary" onclick="logout()" type="button">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="watch-layout">
+      <!-- VIDEO PLAYER -->
+      <section class="video-section">
+        <div id="loadingState" class="loading">
+          <div class="spinner"></div>
+          <p>Loading video...</p>
+        </div>
+        
+        <div id="errorState" class="error-state" style="display:none">
+          <h2>Video not found</h2>
+          <p id="errorMessage">The video you're looking for doesn't exist.</p>
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+        </div>
+
+        <div id="videoContent" style="display:none">
+          <div class="video-player">
+            <video id="videoPlayer" controls autoplay>
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-details">
+            <h1 class="video-title" id="videoTitle">Loading...</h1>
+            <div class="video-meta">
+              <span id="videoCategory">📁 Category</span>
+              <span id="videoDate">📅 Date</span>
+              <span id="videoSize">💾 Size</span>
+            </div>
+            <div class="video-description" id="videoDescription">
+              No description available.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIDEBAR - RELATED VIDEOS -->
+      <aside class="sidebar-section">
+        <h3>More Videos</h3>
+        <div id="relatedVideos">
+          <p style="color:var(--muted);text-align:center;padding:40px 0">Loading...</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+<script src="frontend-api.js"></script>
+<script>
+// AUTH CHECK
+const user = localStorage.getItem("user");
+if (!user) {
+    window.location.href = "auth.html";
+}
+
+// LOGOUT
+function logout() {
+    api.logout();
+    window.location.href = "auth.html";
+}
+
+// GET VIDEO ID FROM URL
+const urlParams = new URLSearchParams(window.location.search);
+const videoId = urlParams.get('id');
+
+if (!videoId) {
+    showError('No video ID provided');
+}
+
+// LOAD VIDEO
+async function loadVideo() {
+    try {
+        console.log('Loading video ID:', videoId);
+        const response = await api.getVideo(videoId);
+        console.log('Video data:', response);
+        
+        const video = response.video;
+        
+        // Hide loading, show video
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('videoContent').style.display = 'block';
+        
+        // Set video details
+        document.getElementById('videoTitle').textContent = video.title;
+        document.getElementById('videoCategory').textContent = `📁 ${video.category || 'Video'}`;
+        document.getElementById('videoDate').textContent = `📅 ${new Date(video.createdAt).toLocaleDateString()}`;
+        
+        // Format file size
+        const fileSize = video.fileSize ? (video.fileSize / (1024 * 1024)).toFixed(2) + ' MB' : 'Unknown size';
+        document.getElementById('videoSize').textContent = `💾 ${fileSize}`;
+        
+        document.getElementById('videoDescription').textContent = video.description || 'No description available.';
+        
+        // Set video source
+        const videoPlayer = document.getElementById('videoPlayer');
+        const videoUrl = `http://localhost:3000${video.videoUrl}`;
+        console.log('Video URL:', videoUrl);
+        videoPlayer.src = videoUrl;
+        
+        // Load related videos
+        loadRelatedVideos();
+        
+    } catch (error) {
+        console.error('Error loading video:', error);
+        showError(error.message || 'Failed to load video');
+    }
+}
+
+// LOAD RELATED VIDEOS
+async function loadRelatedVideos() {
+    try {
+        const response = await api.getAllVideos(1, 10);
+        const videos = response.videos || [];
+        
+        const container = document.getElementById('relatedVideos');
+        
+        if (!videos.length) {
+            container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0">No videos available</p>';
+            return;
+        }
+        
+        container.innerHTML = '';
+        videos.forEach(video => {
+            if (video.id == videoId) return; // Skip current video
+            
+            const videoUrl = `http://localhost:3000${video.videoUrl}`;
+            const dateStr = new Date(video.createdAt).toLocaleDateString();
+            
+            container.innerHTML += `
+                <div class="sidebar-video" onclick="window.location.href='watch.html?id=${video.id}'">
+                    <div class="sidebar-thumb">
+                        <video src="${videoUrl}" muted></video>
+                    </div>
+                    <div class="sidebar-info">
+                        <div class="sidebar-title">${video.title}</div>
+                        <div class="sidebar-meta">${video.category || 'Video'} • ${dateStr}</div>
+                    </div>
+                </div>
+            `;
+        });
+    } catch (error) {
+        console.error('Error loading related videos:', error);
+        document.getElementById('relatedVideos').innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0">Failed to load videos</p>';
+    }
+}
+
+// SHOW ERROR
+function showError(message) {
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('errorState').style.display = 'block';
+    document.getElementById('errorMessage').textContent = message;
+}
+
+// INITIALIZE
+if (videoId) {
+    loadVideo();
+}
+</script>
+</body>
+</html>

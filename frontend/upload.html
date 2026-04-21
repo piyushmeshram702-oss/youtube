@@ -417,14 +417,7 @@
 // 1. Auth check - original used localStorage "user" check
 const user = JSON.parse(localStorage.getItem('user'));
 
-// 2. Logout handler
-document.getElementById('logoutBtn')?.addEventListener('click', () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = 'auth.html';
-});
-
-// 3. File input with FAKE progress animation
+// 2. File input with FAKE progress animation
 const fileInput = document.getElementById('fileInput');
 const chooseBtn = document.getElementById('chooseBtn');
 const dropzone = document.getElementById('dropzone');
@@ -433,11 +426,34 @@ const progressLabel = document.getElementById('progressLabel');
 
 chooseBtn?.addEventListener('click', () => fileInput?.click());
 
+// Also make the dropzone clickable
+dropzone?.addEventListener('click', (e) => {
+    // Don't trigger if clicking the button itself
+    if (e.target !== chooseBtn && !chooseBtn?.contains(e.target)) {
+        fileInput?.click();
+    }
+});
+
 fileInput?.addEventListener('change', function() {
     if (this.files && this.files[0]) {
+        console.log('File selected:', this.files[0].name, this.files[0].size, this.files[0].type);
+        
         // Show filename in dropzone
         const fileName = this.files[0].name;
-        dropzone.querySelector('p').textContent = fileName;
+        const dropzoneContent = dropzone.querySelector('div > div');
+        if (dropzoneContent) {
+            // Update the h2 to show filename
+            const h2 = dropzone.querySelector('h2');
+            if (h2) {
+                h2.textContent = fileName;
+            }
+            // Update the small text to show file size
+            const small = dropzone.querySelector('small');
+            if (small) {
+                const fileSize = (this.files[0].size / (1024 * 1024)).toFixed(2);
+                small.textContent = `File size: ${fileSize} MB`;
+            }
+        }
 
         // FAKE progress animation - this is what made it "static"
         let progress = 0;
@@ -451,19 +467,19 @@ fileInput?.addEventListener('change', function() {
     }
 });
 
-// 4. Drag and drop - basic version
+// 3. Drag and drop - basic version
 dropzone?.addEventListener('dragover', (e) => {
     e.preventDefault();
-    dropzone.classList.add('drag-over');
+    dropzone.classList.add('drag');
 });
 
 dropzone?.addEventListener('dragleave', () => {
-    dropzone.classList.remove('drag-over');
+    dropzone.classList.remove('drag');
 });
 
 dropzone?.addEventListener('drop', (e) => {
     e.preventDefault();
-    dropzone.classList.remove('drag-over');
+    dropzone.classList.remove('drag');
     const files = e.dataTransfer.files;
     if (files.length > 0) {
         fileInput.files = e.dataTransfer.files;
@@ -471,7 +487,7 @@ dropzone?.addEventListener('drop', (e) => {
     }
 });
 
-// 5. Visibility pills
+// 4. Visibility pills
 document.querySelectorAll('.pill').forEach(pill => {
     pill.addEventListener('click', () => {
         document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
@@ -479,7 +495,7 @@ document.querySelectorAll('.pill').forEach(pill => {
     });
 });
 
-// 6. Publish button with XHR upload
+// 5. Publish button with XHR upload
 document.getElementById('publishBtn')?.addEventListener('click', async () => {
     const title = document.getElementById('title').value.trim();
     const desc = document.getElementById('desc').value.trim();
@@ -488,15 +504,32 @@ document.getElementById('publishBtn')?.addEventListener('click', async () => {
     const file = fileInput.files[0];
     const uploadStatus = document.getElementById('uploadStatus');
 
+    console.log('Upload attempt started');
+    console.log('File:', file);
+    console.log('Title:', title);
+    console.log('Token:', api.getToken());
+
     if (!file) {
         uploadStatus.textContent = 'Please select a video file.';
         uploadStatus.style.color = '#ff4444';
+        console.error('No file selected');
         return;
     }
 
     if (!title) {
         uploadStatus.textContent = 'Please enter a title.';
         uploadStatus.style.color = '#ff4444';
+        console.error('No title entered');
+        return;
+    }
+
+    const token = api.getToken();
+    if (!token) {
+        uploadStatus.textContent = 'Please login to upload videos.';
+        uploadStatus.style.color = '#ff4444';
+        console.error('No authentication token found');
+        alert('Please login to upload videos');
+        window.location.href = 'auth.html';
         return;
     }
 
@@ -507,7 +540,9 @@ document.getElementById('publishBtn')?.addEventListener('click', async () => {
     formData.append('category', category);
     formData.append('visibility', visibility);
 
-    const token = api.getToken();
+    console.log('Sending upload request...');
+    uploadStatus.textContent = 'Uploading...';
+    uploadStatus.style.color = '#ffcc00';
 
     const xhr = new XMLHttpRequest();
 
@@ -516,10 +551,14 @@ document.getElementById('publishBtn')?.addEventListener('click', async () => {
             const percent = Math.round((e.loaded / e.total) * 100);
             barFill.style.width = percent + '%';
             progressLabel.textContent = percent + '%';
+            uploadStatus.textContent = `Uploading... ${percent}%`;
         }
     });
 
     xhr.addEventListener('load', () => {
+        console.log('Upload response status:', xhr.status);
+        console.log('Upload response:', xhr.responseText);
+        
         if (xhr.status === 201) {
             uploadStatus.textContent = 'Video uploaded successfully!';
             uploadStatus.style.color = '#00ff88';
@@ -531,15 +570,24 @@ document.getElementById('publishBtn')?.addEventListener('click', async () => {
             document.getElementById('category').selectedIndex = 0;
             barFill.style.width = '0%';
             progressLabel.textContent = '0%';
-            dropzone.querySelector('p').textContent = 'Drag and drop video files to upload';
+            // Reset dropzone text
+            const h2 = dropzone.querySelector('h2');
+            if (h2) h2.textContent = 'Drag & drop videos here';
+            const small = dropzone.querySelector('small');
+            if (small) small.textContent = 'or click to browse files';
         } else {
-            const response = JSON.parse(xhr.responseText);
-            uploadStatus.textContent = response.error || response.message || 'Upload failed.';
+            try {
+                const response = JSON.parse(xhr.responseText);
+                uploadStatus.textContent = response.error || response.message || 'Upload failed.';
+            } catch (e) {
+                uploadStatus.textContent = 'Upload failed. Please try again.';
+            }
             uploadStatus.style.color = '#ff4444';
         }
     });
 
     xhr.addEventListener('error', () => {
+        console.error('Network error during upload');
         uploadStatus.textContent = 'Network error. Please try again.';
         uploadStatus.style.color = '#ff4444';
     });
@@ -549,7 +597,7 @@ document.getElementById('publishBtn')?.addEventListener('click', async () => {
     xhr.send(formData);
 });
 
-// 7. FAQ accordion
+// 6. FAQ accordion
 document.querySelectorAll('.faq-q').forEach(q => {
     q.addEventListener('click', () => {
         const item = q.parentElement;

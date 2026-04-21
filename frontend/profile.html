@@ -419,7 +419,10 @@ function timeAgo(dateString) {
 }
 
 function renderVideos(videos) {
+  console.log('Rendering videos:', videos);
+  
   if (!videos.length) {
+    console.log('No videos to display, showing empty state');
     videoContainer.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">&#127909;</div>
@@ -432,6 +435,7 @@ function renderVideos(videos) {
 
   videoContainer.innerHTML = '';
   videos.forEach((video, index) => {
+    console.log(`Rendering video ${index + 1}:`, video);
     const thumbClass = ['video-thumb', 'video-thumb alt', 'video-thumb soft'][index % 3];
     const dateStr = timeAgo(video.createdAt);
     const views = formatNumber(video.views || 0);
@@ -440,7 +444,7 @@ function renderVideos(videos) {
 
     videoContainer.innerHTML += `
       <article class="video-card" data-video-id="${video.id}" onclick="window.location.href='watch.html?id=${video.id}'" title="${video.title.replace(/"/g, '&quot;')}">
-        <button class="delete-btn" onclick="event.stopPropagation(); deleteVideo('${video.id}', '${video.title.replace(/'/g, "\\'")}')" title="Delete video">&times;</button>
+        <button class="delete-btn" onclick="event.stopPropagation(); deleteVideo(${video.id}, '${video.title.replace(/'/g, "\\'")}')" title="Delete video">&times;</button>
         <div class="${thumbClass}">
           <div class="video-category">${video.category || 'Video'}</div>
           ${visibility !== 'public' ? `<div class="video-visibility">${visibilityLabel}</div>` : ''}
@@ -463,8 +467,11 @@ function renderVideos(videos) {
 if (videoContainer) {
   async function loadUserVideos() {
     try {
+      console.log('Loading user videos...');
       const response = await api.getUserVideos();
+      console.log('User videos response:', response);
       allVideos = response.videos || [];
+      console.log('Videos array:', allVideos);
 
       const totalVideos = allVideos.length;
       const totalViews = allVideos.reduce((sum, v) => sum + (v.views || 0), 0);
@@ -477,11 +484,12 @@ if (videoContainer) {
 
       renderVideos(allVideos);
     } catch (error) {
+      console.error('Error loading videos:', error);
       videoContainer.innerHTML = `
         <div class="empty-state">
           <div class="empty-state-icon">&#9888;&#65039;</div>
           <h3>Failed to load videos</h3>
-          <p>Please refresh the page to try again</p>
+          <p>${error.message}</p>
         </div>`;
     }
   }
@@ -509,8 +517,7 @@ async function deleteVideo(videoId, videoTitle) {
   }
 
   try {
-    const numericId = parseInt(videoId);
-    const result = await api.deleteVideo(numericId);
+    const result = await api.deleteVideo(videoId);
 
     const videoCard = document.querySelector(`[data-video-id="${videoId}"]`);
     if (videoCard) {
